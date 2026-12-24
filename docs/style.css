@@ -34,3 +34,24 @@ svg{width:100%;display:block}
 .card h2{font-size:28px;margin:10px 0}.card svg{margin-bottom:16px}
 .hero{display:grid;grid-template-columns:1.3fr 1fr;align-items:center}
 @media(max-width:760px){.grid,.hero{grid-template-columns:1fr;gap:0}section{padding:15px}nav{font-size:11px}header{padding-top:25px}.hero svg{display:none}.stats div{flex-basis:42%}strong{font-size:18px}}
+
+header{padding:24px 0 8px}h1{font-size:clamp(32px,5vw,54px)}header p{margin:6px 0 12px}
+article,aside{padding:22px;background:#142634;border:1px solid var(--line);border-radius:10px}
+article h2{margin:8px 0;font-size:25px;line-height:1.2}
+summary{cursor:pointer;padding:12px 0;border-bottom:1px solid var(--line)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.45 monospace}
+#error{color:#ed6657}button:focus-visible,summary:focus-visible{outline:3px solid #c28522}
+.stats strong{font-size:18px}section{padding:19px}
+@media(max-width:650px){.stats div{padding:10px}.stats{margin:10px 0}nav{padding:12px 0}}
+
+:root{--mint:#6bd9ff;--line:#223956}
+body{background:#081222}main{max-width:1360px}
+.ladder{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.ladder section{background:#09182a;border-radius:0;padding:10px}
+.level{padding:6px 12px}.ladder section:first-child .level{flex-direction:row-reverse;background:linear-gradient(to left,#16514c var(--w),transparent var(--w))}
+@media(min-width:1060px){main{display:grid;grid-template-columns:236px minmax(0,1fr);column-gap:24px}nav,header,footer,main>section{grid-column:1/-1}#controls{align-self:start;display:grid;background:#101f33;padding:20px;gap:15px}#controls>* ,input,select{width:100%}#view{grid-column:2;grid-row:3/5;min-width:0}#error{grid-column:1}#view .stats{margin-top:14px}}
+@media(max-width:500px){.level{padding:7px 2px;font-size:12px}.ladder h2{font-size:14px}}
+
+.help{grid-column:1/-1;order:-1;font-size:15px}.help summary{color:var(--mint);font-weight:600;padding:8px 0}.help p{max-width:90ch}
+@media(min-width:1060px){#view{grid-row:4/6}}
+.help{order:0}

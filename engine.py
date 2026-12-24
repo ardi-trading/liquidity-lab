@@ -36,6 +36,20 @@ def sweep(levels: list, size: float, limit: float = float("inf")) -> tuple:
     return filled, cost / filled if filled else None
 
 
+def shortfall(
+    side: int, quantity: float, filled: float, vwap: float, mid: float, mark: float
+) -> float:
+    """Cost in basis points, including the residual marked at the deadline."""
+    if side not in (-1, 1) or not 0 <= filled <= quantity or min(quantity, mid) <= 0:
+        raise ValueError("invalid order")
+    return (
+        10000
+        * side
+        * ((vwap - mid) * filled + (mark - mid) * (quantity - filled))
+        / (quantity * mid)
+    )
+
+
 if __name__ == "__main__":
     Path("docs/sample.js").write_text(
         "const data=" + json.dumps([tape(i) for i in range(3)])

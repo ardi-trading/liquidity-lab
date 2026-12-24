@@ -1,4 +1,4 @@
-controls(select('Market', 'Normal|Illiquid|Volatile') + input('Units', 150, 1, 5000) + input('LimitTicks', 2, 0, 10) + play() + button('Restart', () => {
+controls(select('Market', 'Normal|Illiquid|Volatile') + input('Units', 150, 1, 5000) + input('LimitTicks', 2, 0, 10) + select('Side', 'Buy|Sell') + play() + button('Restart', () => {
     tick = 0
 }))
 let tick = 0
@@ -37,15 +37,22 @@ function render() {
     const depth = a => sum(a.map(x => x[1])),
         a = depth(ask),
         b = depth(bid)
+    const sign = idx('Side') ? -1 : 1
+    // Reflect bids so one ascending sweep handles either side.
+    const levels = book => (sign === 1 ? book.ask : book.bid).map(([p, n]) => [sign * p, n])
+    const ladder = levels(tape[tick])
     const rows = [
-        ['Sweep', sweep(ask, q)],
-        ['Limit', sweep(ask, q, mid + spread * num('LimitTicks') / 2 + 1e-8)],
-        ['TWAP', tape.slice(tick, tick + 4).map(x => sweep(x.ask, q / 4)).reduce((x, y) => ({
+        ['Sweep', sweep(ladder, q)],
+        ['Limit', sweep(ladder, q, sign * mid + spread * num('LimitTicks') / 2 + 1e-8)],
+        ['TWAP', tape.slice(tick, tick + 4).map(x => sweep(levels(x), q / 4)).reduce((x, y) => ({
             cost: x.cost + y.cost,
             n: x.n + y.n,
             last: y.last
         }))]
     ]
+    const deadline = tape[tick + 3],
+        mark = (deadline.bid[0][0] + deadline.ask[0][0]) / 2
+    const cost = (x) => ((x.cost - sign * mid * x.n) + sign * (mark - mid) * (q - x.n)) / (mid * q) * 10000
     const book = (levels, name) => panel(name, levels.map(([p, d]) => '<div class="level" style="--w:' + d / 60 * 100 + '%">' + p.toFixed(3) + '<b>' + d + '</b></div>').join(''))
     view(stats({
             Snapshot: tick,
@@ -54,11 +61,12 @@ function render() {
             'Bid / ask': b + ' / ' + a,
             Imbalance: pct(100 * (b - a) / (b + a))
         }) +
-        grid(book(bid, 'Bid depth') + book(ask, 'Ask depth')) +
-        panel('Buy comparison • arrival shortfall', table(['Route', 'Filled', 'Residual', 'VWAP', 'Cost bp', 'Last vs mid bp'], rows.map(([s, x]) => [s, x.n, q - x.n, ...(x.n ? [f(x.cost / x.n), f((x.cost / x.n / mid - 1) * 1e4), f((x.last / mid - 1) * 1e4)] : ['—', '—', '—'])]))) +
+        '<div class="ladder">' + book(bid, 'Bid • buyers') + book(ask, 'Ask • sellers') + '</div>' +
+        panel(val('Side') + ' • execution vs arrival midpoint', table(['Route', 'Filled', 'Residual', 'VWAP', 'Cost bp', 'Last vs mid bp', 'With residual bp'], rows.map(([s, x]) => [s, x.n, q - x.n, ...(x.n ? [(sign * x.cost / x.n).toFixed(3), f((x.cost / x.n / mid - sign) * 1e4), f((x.last / mid - sign) * 1e4)] : ['—', '—', '—']), f(cost(x))]))) +
+        '<p>A sweep takes available prices now. A limit refuses worse prices. TWAP splits the order over four snapshots. VWAP is the average price paid or received, weighted by units.</p><p>Cost bp covers filled units only. With residual marks unfilled units at the fourth midpoint (' + mark.toFixed(3) + ') and divides by the full order value. Positive is worse. This is a hindsight comparison, not a guaranteed exit.</p>' +
         panel('Sweep size • slippage in bp', table(['Requested', 'Filled', 'Slippage'], [10, 50, 100, 250, 500].map(v => {
-            const x = sweep(ask, v);
-            return [v, x.n, f((x.cost / x.n / mid - 1) * 1e4)]
+            const x = sweep(ladder, v);
+            return [v, x.n, f((x.cost / x.n / mid - sign) * 1e4)]
         }))))
 }
 render()
