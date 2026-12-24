@@ -55,3 +55,12 @@ body{background:#081222}main{max-width:1360px}
 .help{grid-column:1/-1;order:-1;font-size:15px}.help summary{color:var(--mint);font-weight:600;padding:8px 0}.help p{max-width:90ch}
 @media(min-width:1060px){#view{grid-row:4/6}}
 .help{order:0}
+
+button,select,input{font-family:inherit}
+main{min-width:0}header p{font-size:17px}
+@media(max-width:720px){main{width:94%!important}h1{font-size:34px!important}}
+main{width:min(97%,1740px)}body{font:15px/1.45 'Bahnschrift','Arial Narrow',Arial,sans-serif}
+h1{font-weight:500;letter-spacing:.02em;text-transform:uppercase}
+.level,table{font-family:Consolas,monospace}
+@media(min-width:1060px){main{grid-template-columns:205px minmax(0,1fr)}#controls{position:sticky;top:12px}}
+@media(min-width:1280px){#view{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}#view>.stats,#view>p{grid-column:1/-1}.ladder{grid-row:2/5;align-self:start}#view>p{grid-column:2;margin:6px 0}}

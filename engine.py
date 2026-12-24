@@ -55,3 +55,18 @@ if __name__ == "__main__":
         "const data=" + json.dumps([tape(i) for i in range(3)])
     )
     print(sweep(tape(0)[0]["ask"], 100))
+
+
+def schedule(books: list, size: float, refill: float) -> list[float]:
+    if not books or size <= 0 or not 0 <= refill <= 1:
+        raise ValueError("invalid schedule")
+    debt = [0.0] * len(books[0])
+    fills = []
+    for book in books:
+        left = size / len(books)
+        for i, (_, depth) in enumerate(book):
+            take = min(left, max(0, depth - debt[i]))
+            debt[i] = (debt[i] + take) * (1 - refill)
+            left -= take
+        fills.append(size / len(books) - left)
+    return fills
