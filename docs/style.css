@@ -1,7 +1,7 @@
 *{box-sizing:border-box}
 :root{color-scheme:dark;--mint:#67eac2;--line:#293846}
 body{margin:0;background:radial-gradient(ellipse at 80% 0,#143039,transparent 42%),#091119;color:#e9f2fa;font:16px/1.55 system-ui,sans-serif}
-main{width:min(1160px,92%);margin:auto;padding-bottom:70px}
+main{margin:auto;padding-bottom:70px}
 nav,footer,.links,.level{display:flex;align-items:center;justify-content:space-between}
 nav,footer{padding:24px 0;border-bottom:1px solid var(--line);font:600 13px monospace;letter-spacing:1px}
 nav a:first-child:before{content:"◢";font-size:22px;margin-right:10px}
@@ -45,7 +45,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.45 monospace}
 @media(max-width:650px){.stats div{padding:10px}.stats{margin:10px 0}nav{padding:12px 0}}
 
 :root{--mint:#6bd9ff;--line:#223956}
-body{background:#081222}main{max-width:1360px}
+body{background:#081222}
 .ladder{display:grid;grid-template-columns:1fr 1fr;gap:2px}
 .ladder section{background:#09182a;border-radius:0;padding:10px}
 .level{padding:6px 12px}.ladder section:first-child .level{flex-direction:row-reverse;background:linear-gradient(to left,#16514c var(--w),transparent var(--w))}
@@ -59,8 +59,12 @@ body{background:#081222}main{max-width:1360px}
 button,select,input{font-family:inherit}
 main{min-width:0}header p{font-size:17px}
 @media(max-width:720px){main{width:94%!important}h1{font-size:34px!important}}
-main{width:min(97%,1740px)}body{font:15px/1.45 'Bahnschrift','Arial Narrow',Arial,sans-serif}
+body{font:15px/1.45 'Bahnschrift','Arial Narrow',Arial,sans-serif}
 h1{font-weight:500;letter-spacing:.02em;text-transform:uppercase}
 .level,table{font-family:Consolas,monospace}
 @media(min-width:1060px){main{grid-template-columns:205px minmax(0,1fr)}#controls{position:sticky;top:12px}}
 @media(min-width:1280px){#view{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}#view>.stats,#view>p{grid-column:1/-1}.ladder{grid-row:2/5;align-self:start}#view>p{grid-column:2;margin:6px 0}}
+
+main{width:calc(100% - 2 * clamp(16px,1.5vw,84px));max-width:none;margin-inline:auto}
+main p{max-width:85ch}
+@media(min-width:1500px){.stats div{padding:18px}section{padding:24px}}
